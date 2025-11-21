@@ -1,0 +1,11 @@
+{
+‏  "name": "ticketing-system",
+‏  "version": "1.0.0",
+‏  "description": "Automated testing setup",
+‏  "main": "index.js",
+‏  "scripts": {
+‏    "test": "echo \"Running tests...\""
+  },
+‏  "author": "",
+‏  "license": "ISC"
+}ppp;//
