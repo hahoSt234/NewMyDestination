@@ -1,11 +1,10 @@
 {
-‏  "name": "ticketing-system",
-‏  "version": "1.0.0",
-‏  "description": "Automated testing setup",
-‏  "main": "index.js",
-‏  "scripts": {
-‏    "test": "echo \"Running tests...\""
+  "name": "my-destination",
+  "version": "1.0.0",
+  "description": "وجهتي: منصة فعاليات وحجز تذاكر",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No tests yet\""
   },
-‏  "author": "",
-‏  "license": "ISC"
-}ppp;//
+  "license": "ISC"
+}

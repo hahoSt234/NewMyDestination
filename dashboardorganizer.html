@@ -3,145 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>لوحة تحكم المنظم</title>
-    <style>
-      body {
-        font-family: Tahoma, sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-height: 100vh;
-      }
-
-      header {
-        background-color: white;
-        width: 100%;
-        padding: 1rem 2rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        text-align: center;
-        position: relative;
-      }
-
-      header h1 {
-        margin: 0;
-        color: #333;
-      }
-
-      header p {
-        color: #777;
-      }
-
-      .profile-box {
-        position: absolute;
-        top: 50px;
-        right: 30px;
-        font-size: 20px;
-        color: #333;
-        cursor: pointer;
-      }
-
-      .profile-box:hover {
-        text-decoration: underline; /
-      }
-
-      .dashboard {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin: 2rem auto;
-        gap: 20px;
-        max-width: 1000px;
-      }
-
-      .card {
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        width: 250px;
-        padding: 20px;
-        text-align: center;
-        transition: transform 0.3s;
-      }
-
-      .card:hover {
-        transform: translateY(-5px);
-      }
-
-      .card h3 {
-        margin-bottom: 10px;
-        color: #333;
-      }
-
-      .card p {
-        font-size: 14px;
-        color: #666;
-      }
-
-      .card a {
-        display: inline-block;
-        margin-top: 10px;
-        padding: 10px 15px;
-        background-color: #45a049;
-        color: white;
-        border-radius: 8px;
-        text-decoration: none;
-        font-size: 14px;
-      }
-
-      .card a:hover {
-        background-color: #388e3c;
-      }
-
-      @media (max-width: 600px) {
-        .card {
-          width: 90%;
-        }
-      }
-    </style>
+    <title>لوحة التحكم - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <header>
-      <!-- خانة الملف الشخصي -->
-      <a href="p.html" class="profile-box"> الملف الشخصي 👤 </a>
-
-      <h1>اهلا بعودتك 👋</h1>
-      <p>إدارة فعالياتك بسهولة من هنا</p>
+    <header class="site-nav">
+      <nav class="container" data-site-nav aria-label="التنقل الرئيسي"></nav>
     </header>
+    <div class="sadu sadu--thin" role="presentation"></div>
 
-    <section class="dashboard">
-      <div class="card">
-        <h3>➕ إنشاء فعالية</h3>
-        <p>أضف فعالية جديدة إلى قائمتك</p>
-        <a href="createevent.html">إنشاء</a>
+    <main class="container">
+      <div class="page-head">
+        <h1 id="hello">أهلاً</h1>
+        <p id="org"></p>
       </div>
-      <div class="card">
-        <h3>📋 قائمة الفعاليات</h3>
-        <p>عرض وتحرير الفعاليات المنشورة</p>
-        <a href="eventlist.html">عرض</a>
-      </div>
-      <div class="card">
-        <h3>👥 المشاركون</h3>
-        <p>عرض قائمة الحضور لكل فعالية</p>
-        <a href="part.html">المشاركين</a>
-      </div>
-      <div class="card">
-        <h3>📣 إرسال إشعار</h3>
-        <p>أرسل تنبيه أو رسالة للمشاركين</p>
-        <a href="notification.html">إرسال</a>
-      </div>
-      <div class="card">
-        <h3>🗨 التقييمات</h3>
-        <p>اطّلع على تقييمات الحضور ورد عليهم</p>
-        <a href="comment.html">عرض</a>
-      </div>
-      <div class="card">
-        <h3>📊 الإحصائيات</h3>
-        <p>تحليل أداء الفعاليات والمشاركات</p>
-        <a href="chart.html">عرض</a>
-      </div>
-    </section>
+
+      <dl class="stats" id="stats"></dl>
+
+      <h2>وش تبي تسوي؟</h2>
+      <ul class="actions">
+        <li><a class="primary" href="createevent.html"><strong>أنشئ فعالية</strong><span>أضف فعالية جديدة وحدد سعرها ومقاعدها.</span></a></li>
+        <li><a href="eventlist.html"><strong>فعالياتي</strong><span>عدّل فعالياتك أو احذفها.</span></a></li>
+        <li><a href="part.html"><strong>الحجوزات</strong><span>مين حجز في كل فعالية.</span></a></li>
+        <li><a href="comment.html"><strong>التعليقات</strong><span>اقرأ آراء الحضور واحذف المسيء منها.</span></a></li>
+        <li><a href="notification.html"><strong>أرسل إشعار</strong><span>رسالة تظهر للزوار في حساباتهم.</span></a></li>
+        <li><a href="chart.html"><strong>الإحصائيات</strong><span>المبيعات والتقييمات لكل فعالية.</span></a></li>
+      </ul>
+    </main>
+
+    <script src="assets/common.js"></script>
+    <script>
+      const user = requireLogin("organizer");
+      if (user) {
+        document.getElementById("hello").textContent = `أهلاً ${user.fullName.split(" ")[0]}`;
+        document.getElementById("org").textContent = user.organization ? `لوحة تحكم ${user.organization}` : "لوحة تحكم المنظّم";
+        const events = myEvents();
+        const tickets = events.flatMap((e) => ticketsFor(e.title));
+        const revenue = tickets.reduce((sum, t) => sum + (t.price || 0), 0);
+        const stats = [
+          ["فعالياتك", events.length],
+          ["تذاكر مباعة", tickets.length],
+          ["الإيراد (بدون ضريبة)", `${revenue.toLocaleString("ar-SA")} ريال`],
+        ];
+        document.getElementById("stats").innerHTML = stats
+          .map(([k, v]) => `<div class="stat"><dt>${k}</dt><dd>${typeof v === "number" ? v.toLocaleString("ar-SA") : v}</dd></div>`)
+          .join("");
+      }
+    </script>
   </body>
 </html>

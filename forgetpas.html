@@ -1,195 +1,106 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>نسيت كلمة المرور مع تحقق</title>
-    <style>
-      body {
-        font-family: "Tahoma", sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-      }
-      .container {
-        background: white;
-        padding: 25px 30px;
-        border-radius: 10px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        width: 350px;
-        direction: rtl;
-        text-align: right;
-      }
-      h2 {
-        margin-bottom: 20px;
-        color: #333;
-        text-align: center;
-      }
-      label {
-        display: block;
-        margin-bottom: 6px;
-        font-weight: bold;
-        color: #555;
-      }
-      select,
-      input {
-        width: 100%;
-        padding: 8px 10px;
-        margin-bottom: 15px;
-        border: 1.5px solid #ccc;
-        border-radius: 5px;
-        font-size: 15px;
-        box-sizing: border-box;
-      }
-      select:focus,
-      input:focus {
-        border-color: #76f0da;
-        outline: none;
-      }
-      button {
-        width: 100%;
-        padding: 10px;
-        background-color: #007bff; 
-        border: none;
-        border-radius: 6px;
-        color: white;
-        font-weight: bold;
-        font-size: 16px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-      }
-      button:hover {
-        background-color: #0056b3;
-      }
-      #verificationSection {
-        margin-top: 15px;
-      }
-      #message {
-        margin-top: 10px;
-        min-height: 20px;
-        font-weight: bold;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استعادة كلمة المرور - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <div class="container">
-      <h2>نسيت كلمة المرور مع تحقق</h2>
+    <div class="auth">
+      <aside class="auth__art">
+        <span class="brand">وجهتي</span>
+        <p>نرجّعك لحسابك بخطوتين.</p>
+        <div class="sadu" role="presentation"></div>
+      </aside>
+      <main class="auth__form">
+        <div class="auth__box">
+          <a class="back-link" href="javascript:history.back()">رجوع</a>
+          <h1>نسيت كلمة المرور؟</h1>
+          <p>اكتب بريدك ونرسل لك رمز تحقق.</p>
+          <form id="emailForm" novalidate>
+            <div class="field">
+              <label for="role">نوع الحساب</label>
+              <select id="role">
+                <option value="user">زائر</option>
+                <option value="organizer">منظّم فعاليات</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="email">البريد الإلكتروني</label>
+              <input type="email" id="email" autocomplete="email" dir="ltr" />
+            </div>
+            <p class="form-error" id="error1" role="alert"></p>
+            <button class="btn btn--block" type="submit">أرسل الرمز</button>
+          </form>
 
-      <form id="emailForm">
-        <label for="userType">اختر نوع المستخدم:</label>
-        <select id="userType" required>
-          <option value="">-- اختر --</option>
-          <option value="users">مستخدم عادي</option>
-          <option value="organizers">منظم</option>
-        </select>
-
-        <label for="username">اسم المستخدم أو البريد:</label>
-        <input type="text" id="username" required />
-
-        <button type="submit">إرسال رمز التحقق</button>
-      </form>
-
-      <div id="verificationSection" style="display: none">
-        <p>رمز التحقق تم إرساله على الإيميل (محاكاة): <b id="sentCode"></b></p>
-
-        <label for="inputCode">أدخل رمز التحقق:</label>
-        <input type="text" id="inputCode" />
-
-        <label for="newPassword">كلمة المرور الجديدة:</label>
-        <input type="password" id="newPassword" />
-
-        <button id="resetPasswordBtn">إعادة تعيين كلمة المرور</button>
-      </div>
-
-      <p id="message" style="color: red"></p>
+          <form id="resetForm" hidden novalidate>
+            <div class="code-box">
+              نسخة تجريبية: الرمز يظهر هنا بدل ما يوصل على البريد.<br />
+              الرمز: <strong id="sentCode"></strong>
+            </div>
+            <div class="field">
+              <label for="code">رمز التحقق</label>
+              <input id="code" inputmode="numeric" maxlength="6" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="newPassword">كلمة المرور الجديدة</label>
+              <input type="password" id="newPassword" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="confirm">تأكيدها</label>
+              <input type="password" id="confirm" autocomplete="new-password" />
+            </div>
+            <p class="form-error" id="error2" role="alert"></p>
+            <button class="btn btn--block" type="submit">احفظ كلمة المرور</button>
+          </form>
+          <p class="success-msg" id="done" role="status"></p>
+        </div>
+      </main>
     </div>
-
     <script src="crypto.js"></script>
+    <script src="assets/common.js"></script>
+    <script src="assets/auth.js"></script>
     <script>
-      let generatedCode = null;
-      let currentUserType = null;
-      let currentUserIndex = null;
-      let usersList = [];
+      const params = new URLSearchParams(location.search);
+      if (params.get("role") === "organizer") document.getElementById("role").value = "organizer";
+      let code = null, role = null, email = null;
 
-      document
-        .getElementById("emailForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          const userType = document.getElementById("userType").value;
-          const username = document.getElementById("username").value.trim();
+      document.getElementById("emailForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        role = document.getElementById("role").value;
+        email = document.getElementById("email").value.trim();
+        const err = document.getElementById("error1");
+        if (!findAccount(role, email)) {
+          err.textContent = "ما لقينا حساب بهذا البريد. تأكد من البريد ونوع الحساب.";
+          return;
+        }
+        err.textContent = "";
+        code = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById("sentCode").textContent = code;
+        e.target.hidden = true;
+        document.getElementById("resetForm").hidden = false;
+        document.getElementById("code").focus();
+      });
 
-          if (!userType || !username) {
-            document.getElementById("message").style.color = "red";
-            document.getElementById("message").textContent =
-              "يرجى تعبئة جميع الحقول.";
-            return;
-          }
-
-          usersList = JSON.parse(localStorage.getItem(userType)) || [];
-          const userIndex = usersList.findIndex(
-            (u) => u.username === username || u.email === username
-          );
-
-          if (userIndex === -1) {
-            document.getElementById("message").style.color = "red";
-            document.getElementById("message").textContent =
-              "المستخدم غير موجود.";
-            return;
-          }
-
-          currentUserType = userType;
-          currentUserIndex = userIndex;
-
-          generatedCode = Math.floor(
-            100000 + Math.random() * 900000
-          ).toString();
-
-          document.getElementById("sentCode").textContent = generatedCode;
-          document.getElementById("verificationSection").style.display =
-            "block";
-          document.getElementById("message").textContent = "";
-        });
-
-      document
-        .getElementById("resetPasswordBtn")
-        .addEventListener("click", function () {
-          const inputCode = document.getElementById("inputCode").value.trim();
-          const newPassword = document.getElementById("newPassword").value;
-
-          if (!inputCode || !newPassword) {
-            document.getElementById("message").style.color = "red";
-            document.getElementById("message").textContent =
-              "يرجى تعبئة رمز التحقق وكلمة المرور الجديدة.";
-            return;
-          }
-
-          if (inputCode !== generatedCode) {
-            document.getElementById("message").style.color = "red";
-            document.getElementById("message").textContent =
-              "رمز التحقق غير صحيح.";
-            return;
-          }
-
-          (async () => {
-            const encNew = await AESGCM.encryptString(newPassword);
-            usersList[currentUserIndex].password = encNew;
-            localStorage.setItem(currentUserType, JSON.stringify(usersList));
-
-            document.getElementById("message").style.color = "green";
-            document.getElementById("message").textContent =
-              "تم تحديث كلمة المرور بنجاح. سيتم إعادة التوجيه...";
-
-          document.getElementById("verificationSection").style.display = "none";
-          document.getElementById("emailForm").reset();
-
-            setTimeout(() => {
-              window.location.href = "index.html"; // عدل اسم الصفحة حسب ملفك
-            }, 2000);
-          })();
-        });
+      document.getElementById("resetForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("error2");
+        if (document.getElementById("code").value.trim() !== code) {
+          err.textContent = "الرمز غير صحيح.";
+          return;
+        }
+        const pw = document.getElementById("newPassword").value;
+        const problem = checkNewPassword(pw, document.getElementById("confirm").value);
+        if (problem) {
+          err.textContent = problem;
+          return;
+        }
+        await setPassword(role, email, pw);
+        e.target.hidden = true;
+        document.getElementById("done").innerHTML =
+          `تم تغيير كلمة المرور. <a href="${role === "organizer" ? "loginOrganizer.html" : "login.html"}">سجّل دخول</a>`;
+      });
     </script>
   </body>
 </html>

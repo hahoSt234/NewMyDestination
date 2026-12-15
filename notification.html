@@ -2,199 +2,66 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <title>إرسال إشعار</title>
-    <style>
-      body {
-        font-family: Tahoma, sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      header {
-        background-color: white;
-        width: 100%;
-        padding: 1rem 2rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        text-align: center;
-        position: relative;
-        margin-bottom: 2rem;
-      }
-
-      header h1 {
-        margin: 0;
-        color: #333;
-      }
-
-      header p {
-        color: #777;
-        margin-top: 4px;
-      }
-
-      .back-button {
-        position: absolute;
-        top: 1rem;
-        left: 2rem;
-        background-color: #1976d2;
-        color: white;
-        padding: 8px 14px;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: background-color 0.3s ease;
-      }
-
-      .back-button:hover {
-        background-color: #0d47a1;
-      }
-
-      .container {
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        padding: 20px 30px;
-        max-width: 500px;
-        width: 90%;
-        box-sizing: border-box;
-        text-align: right;
-      }
-
-      label {
-        font-size: 18px;
-        color: #333;
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      textarea {
-        width: 100%;
-        height: 120px;
-        font-size: 16px;
-        border-radius: 10px;
-        border: 1px solid #ccc;
-        padding: 10px;
-        resize: vertical;
-        box-sizing: border-box;
-        font-family: Tahoma, sans-serif;
-      }
-
-      button {
-        margin-top: 15px;
-        padding: 12px 20px;
-        background-color: #45a049;
-        color: white;
-        font-size: 16px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-        display: block;
-        width: 100%;
-      }
-
-      button:hover {
-        background-color: #388e3c;
-      }
-
-      /* صندوق الإشعارات السابقة */
-      .notifications-list {
-        margin-top: 25px;
-        max-height: 250px;
-        overflow-y: auto;
-        border: 1px solid #ccc;
-        border-radius: 10px;
-        padding: 15px;
-        background-color: #f9f9f9;
-        font-size: 16px;
-        color: #444;
-      }
-
-      .notification-item {
-        border-bottom: 1px solid #ddd;
-        padding: 8px 0;
-        direction: rtl;
-      }
-
-      .notification-item:last-child {
-        border-bottom: none;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الإشعارات - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <header>
-      <a href="dashboardorganizer.html" class="back-button">← 🏠 الرئيسية</a>
-      <h1>إرسال إشعار</h1>
-      <p>أرسل رسالة تنبيهية للمشاركين في فعالياتك</p>
+    <header class="site-nav">
+      <nav class="container" data-site-nav aria-label="التنقل الرئيسي"></nav>
     </header>
-
-    <div class="container">
-      <label for="notification">نص الإشعار:</label>
-      <textarea id="notification" placeholder="اكتب إشعارك هنا..."></textarea>
-      <button onclick="sendNotification()">إرسال</button>
-
-      <div class="notifications-list" id="notifications-list">
-        <!-- هنا تظهر الإشعارات السابقة -->
+    <main class="container" style="max-width: 760px">
+      <div class="page-head">
+        <h1>أرسل إشعار</h1>
+        <p>الرسالة تظهر لكل الزوار في صفحة "حسابي".</p>
       </div>
-    </div>
+      <form class="panel" id="form">
+        <div class="field">
+          <label for="text">نص الإشعار</label>
+          <textarea id="text" maxlength="300" placeholder="مثال: فتحنا ٢٠ مقعد إضافي لجولة الدرعية يوم الجمعة"></textarea>
+        </div>
+        <p class="form-error" id="error" role="alert"></p>
+        <button class="btn" type="submit">أرسل الإشعار</button>
+        <span class="success-msg" id="ok" role="status" style="margin-inline-start:.75rem"></span>
+      </form>
 
+      <h2 style="margin-top:2.5rem">إشعاراتك السابقة</h2>
+      <ul class="comments" id="sent"></ul>
+    </main>
+
+    <script src="assets/common.js"></script>
     <script>
-      function loadNotifications() {
-        const saved = localStorage.getItem("notifications");
-        if (saved) {
-          return JSON.parse(saved);
-        }
-        return [];
+      const user = requireLogin("organizer");
+
+      function render() {
+        const mine = readJSON("notifications", []).filter((n) => n.from === user.email);
+        document.getElementById("sent").innerHTML = mine.length
+          ? mine.map((n) => `<li><span class="muted">${formatDate(n.date)}</span><p>${escapeHtml(n.text)}</p></li>`).join("")
+          : `<li class="muted">ما أرسلت إشعارات للحين.</li>`;
       }
 
-      // عرض الإشعارات على الصفحة
-      function displayNotifications() {
-        const notifications = loadNotifications();
-        const container = document.getElementById("notifications-list");
-        container.innerHTML = "";
-
-        if (notifications.length === 0) {
-          container.textContent = "لا توجد إشعارات سابقة";
-          return;
-        }
-
-        notifications.forEach((msg, idx) => {
-          const div = document.createElement("div");
-          div.classList.add("notification-item");
-          div.textContent = `${idx + 1}. ${msg}`;
-          container.appendChild(div);
+      if (user) {
+        render();
+        document.getElementById("form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("text");
+          const text = input.value.trim();
+          if (!text) {
+            document.getElementById("error").textContent = "اكتب نص الإشعار.";
+            input.focus();
+            return;
+          }
+          document.getElementById("error").textContent = "";
+          // الإشعارات القديمة كانت نص فقط، نحوّلها لشكل موحّد
+          const all = readJSON("notifications", []).map((n) => (typeof n === "string" ? { text: n, date: null } : n));
+          all.unshift({ text, from: user.email, org: user.organization || user.fullName, date: new Date().toISOString() });
+          writeJSON("notifications", all);
+          input.value = "";
+          document.getElementById("ok").textContent = "انرسل الإشعار";
+          setTimeout(() => (document.getElementById("ok").textContent = ""), 2500);
+          render();
         });
       }
-
-      // إرسال إشعار وتخزينه
-      function sendNotification() {
-        const textarea = document.getElementById("notification");
-        const message = textarea.value.trim();
-
-        if (!message) {
-          alert("يرجى كتابة نص الإشعار");
-          return;
-        }
-
-        const notifications = loadNotifications();
-
-        notifications.unshift(message); // نضيف في البداية ليظهر أولاً
-
-        localStorage.setItem("notifications", JSON.stringify(notifications));
-
-        displayNotifications();
-
-        // مسح الحقل
-        textarea.value = "";
-
-        alert("تم إرسال الإشعار.");
-      }
-
-      // تحميل وعرض الإشعارات عند فتح الصفحة
-      displayNotifications();
     </script>
   </body>
 </html>

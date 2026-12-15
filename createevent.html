@@ -3,273 +3,189 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>إنشاء فعالية</title>
-    <style>
-      body {
-        font-family: Tahoma, sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-      }
-
-      .form-container {
-        background-color: white;
-        padding: 2rem;
-        border-radius: 15px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-        width: 400px;
-      }
-
-      h2 {
-        text-align: center;
-        margin-bottom: 1.5rem;
-        color: #333;
-      }
-
-      input,
-      textarea,
-      select {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-        font-size: 15px;
-      }
-
-      button {
-        width: 100%;
-        padding: 12px;
-        background-color: #45a049;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-        margin-top: 10px;
-      }
-
-      button:hover {
-        background-color: #388e3c;
-      }
-
-      .note {
-        font-size: 12px;
-        color: #777;
-        text-align: center;
-      }
-
-      .form-instructions {
-        font-size: 14px;
-        color: #555;
-        margin-bottom: 15px;
-      }
-
-      #backBtn {
-        background-color: #f44336;
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0 0 0;
-        display: block;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-      }
-
-      #backBtn:hover {
-        background-color: #d32f2f;
-      }
-      .inline-inputs {
-        display: flex;
-        gap: 10px;
-        justify-content: space-between;
-      }
-
-      .inline-inputs input {
-        flex: 1;
-      }
-    </style>
+    <title>فعالية جديدة - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <div class="form-container">
-      <h2>إنشاء فعالية جديدة</h2>
-      <form id="createEventForm">
-        <input
-          type="text"
-          id="eventTitle"
-          placeholder="عنوان الفعالية"
-          required
-        />
-        <textarea
-          id="eventDescription"
-          placeholder="وصف الفعالية"
-          rows="4"
-          required
-        ></textarea>
+    <header class="site-nav">
+      <nav class="container" data-site-nav aria-label="التنقل الرئيسي"></nav>
+    </header>
 
-        <label for="eventStartDate" class="form-instructions">
-          يرجى تحديد تاريخ بداية الفعالية
-        </label>
-        <input
-          type="date"
-          id="eventStartDate"
-          required
-          placeholder="تاريخ بداية الفعالية"
-        />
+    <main class="container" style="max-width: 820px">
+      <div class="page-head">
+        <a class="back-link" href="eventlist.html">فعالياتي</a>
+        <h1 id="heading">فعالية جديدة</h1>
+        <p>الفعالية تظهر للزوار أول ما تحفظها.</p>
+      </div>
 
-        <label for="eventEndDate" class="form-instructions">
-          يرجى تحديد تاريخ نهاية الفعالية
-        </label>
-        <input
-          type="date"
-          id="eventEndDate"
-          required
-          placeholder="تاريخ نهاية الفعالية"
-        />
-
-        <input
-          type="text"
-          id="eventLocation"
-          placeholder="الموقع أو المدينة"
-          required
-        />
-        <select id="eventType" required>
-          <option value="">نوع الفعالية</option>
-          <option value="تاريخي">تاريخي</option>
-          <option value="مؤتمر">مؤتمر</option>
-          <option value="ورشة عمل">ورشة عمل</option>
-          <option value="مهرجان">مهرجان</option>
-          <option value="معرض">معرض</option>
-          <option value="تعليمي">تعليمي</option>
-          <option value="ثقافي">ثقافي</option>
-          <option value="رياضي">رياضي</option>
-          <option value="فني">فني</option>
-          <option value="ترفيهي">ترفيهي</option>
-        </select>
-        <label class="form-instructions">تفاصيل التذاكر</label>
-        <div class="inline-inputs">
-          <input
-            type="number"
-            id="ticketPrice"
-            placeholder="سعر التذكرة"
-            min="0"
-            required
-          />
-          <input
-            type="number"
-            id="seatsAvailable"
-            placeholder="عدد المقاعد"
-            min="1"
-            required
-          />
+      <form class="panel" id="eventForm" novalidate>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="title">اسم الفعالية</label>
+            <input id="title" maxlength="80" />
+          </div>
+          <div class="field span-2">
+            <label for="description">الوصف</label>
+            <textarea id="description" maxlength="600"></textarea>
+          </div>
+          <div class="field">
+            <label for="type">النوع</label>
+            <select id="type">
+              <option value="">اختر</option>
+              <option>تاريخي</option><option>ثقافي</option><option>ترفيهي</option><option>مؤتمر</option>
+              <option>ورشة عمل</option><option>مهرجان</option><option>معرض</option><option>تعليمي</option>
+              <option>رياضي</option><option>فني</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">المدينة</label>
+            <select id="city"><option value="">اختر</option></select>
+          </div>
+          <div class="field span-2">
+            <label for="location">العنوان</label>
+            <input id="location" placeholder="مثال: قاعة الملك فهد، حي العليا" />
+          </div>
+          <div class="field">
+            <label for="startDate">يبدأ</label>
+            <input type="date" id="startDate" />
+          </div>
+          <div class="field">
+            <label for="endDate">ينتهي</label>
+            <input type="date" id="endDate" />
+          </div>
+          <div class="field">
+            <label for="ticketPrice">سعر التذكرة (ريال)</label>
+            <input type="number" id="ticketPrice" min="0" step="1" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="seatsAvailable">عدد المقاعد</label>
+            <input type="number" id="seatsAvailable" min="1" step="1" inputmode="numeric" />
+          </div>
+          <div class="field span-2">
+            <label for="image">صورة الفعالية</label>
+            <input type="file" id="image" accept="image/*" />
+            <img class="image-preview" id="preview" alt="" hidden />
+          </div>
         </div>
-
-        <label for="eventImage" class="form-instructions"
-          >رفع صورة الفعالية</label
-        >
-        <input type="file" id="eventImage" accept="image/*" required />
-
-        <button type="submit">إنشاء</button>
-        <button id="backBtn" type="button">تراجع</button>
-
-        <div class="note">
-          <p>يرجى التأكد من أن تاريخ النهاية أكبر من تاريخ البداية.</p>
+        <p class="form-error" id="error" role="alert"></p>
+        <div class="form-actions">
+          <button class="btn" type="submit" id="saveBtn">انشر الفعالية</button>
+          <a class="btn btn--ghost" href="eventlist.html">إلغاء</a>
         </div>
       </form>
-    </div>
+    </main>
 
+    <script src="assets/common.js"></script>
     <script>
-      document.getElementById("backBtn").addEventListener("click", function () {
-        window.location.href = "dashboardorganizer.html";
-      });
+      const user = requireLogin("organizer");
+      const editId = new URLSearchParams(location.search).get("id");
+      let imageData = "";
+      let editing = null;
 
-      function generateUniqueId() {
-        return (
-          Date.now().toString(36) + Math.random().toString(36).substring(2, 8)
-        ).toUpperCase();
+      const $ = (id) => document.getElementById(id);
+      CITIES.forEach((c) => $("city").add(new Option(c, c)));
+
+      // نصغّر الصورة عشان ما تملأ مساحة المتصفح
+      function shrinkImage(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, 1200 / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(img.src);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.onerror = reject;
+          img.src = URL.createObjectURL(file);
+        });
       }
 
-      document
-        .getElementById("createEventForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
+      $("image").addEventListener("change", async () => {
+        const f = $("image").files[0];
+        if (!f) return;
+        imageData = await shrinkImage(f);
+        $("preview").src = imageData;
+        $("preview").hidden = false;
+      });
 
-          const eventTitle = document.getElementById("eventTitle").value;
-          const eventDescription =
-            document.getElementById("eventDescription").value;
-          const eventStartDate =
-            document.getElementById("eventStartDate").value;
-          const eventEndDate = document.getElementById("eventEndDate").value;
-          const eventLocation = document.getElementById("eventLocation").value;
-          const eventType = document.getElementById("eventType").value;
-          const ticketPrice = document.getElementById("ticketPrice").value;
-          const seatsAvailable =
-            document.getElementById("seatsAvailable").value;
-          const eventImage = document.getElementById("eventImage").files[0];
+      if (user && editId) {
+        editing = myEvents().find((e) => e.id === editId);
+        if (!editing) {
+          $("eventForm").outerHTML = `<div class="empty"><h3>ما لقينا الفعالية</h3><a class="btn" href="eventlist.html">ارجع لفعالياتي</a></div>`;
+        } else {
+          document.title = "تعديل الفعالية - وجهتي";
+          $("heading").textContent = "تعديل الفعالية";
+          $("saveBtn").textContent = "احفظ التعديلات";
+          for (const k of ["title", "description", "type", "city", "location", "startDate", "endDate", "ticketPrice", "seatsAvailable"]) {
+            $(k).value = editing[k] ?? "";
+          }
+          imageData = editing.image;
+          $("preview").src = imageData;
+          $("preview").hidden = false;
+        }
+      }
 
-          if (
-            !eventTitle ||
-            !eventDescription ||
-            !eventStartDate ||
-            !eventEndDate ||
-            !eventLocation ||
-            !eventType ||
-            !ticketPrice ||
-            !seatsAvailable ||
-            !eventImage
-          ) {
-            alert("يرجى ملء جميع الحقول.");
+      $("eventForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const err = $("error");
+        const v = (k) => $(k).value.trim();
+        const labels = { title: "اسم الفعالية", description: "الوصف", type: "النوع", city: "المدينة", location: "العنوان", startDate: "يبدأ", endDate: "ينتهي", ticketPrice: "سعر التذكرة", seatsAvailable: "عدد المقاعد" };
+        for (const k of Object.keys(labels)) {
+          if (!v(k)) {
+            err.textContent = `عبّ خانة "${labels[k]}".`;
+            $(k).focus();
             return;
           }
+        }
+        if (v("endDate") < v("startDate")) return (err.textContent = "تاريخ النهاية لازم يكون بعد البداية.");
+        const price = Number(v("ticketPrice"));
+        const seats = Number(v("seatsAvailable"));
+        if (!(price >= 0)) return (err.textContent = "السعر ما يكون بالسالب.");
+        if (!Number.isInteger(seats) || seats < 1) return (err.textContent = "عدد المقاعد لازم يكون رقم صحيح أكبر من صفر.");
+        if (!imageData) return (err.textContent = "أضف صورة للفعالية.");
 
-          if (eventEndDate < eventStartDate) {
-            alert("تاريخ نهاية الفعالية يجب أن يكون بعد تاريخ البداية.");
-            return;
+        const all = getCustomEvents();
+        const title = v("title");
+        if (all.some((x) => x.title === title && x.id !== editId) || DEFAULT_EVENTS.some((x) => x.title === title)) {
+          return (err.textContent = "فيه فعالية بنفس الاسم. اختر اسم ثاني.");
+        }
+
+        const data = {
+          title,
+          description: v("description"),
+          type: v("type"),
+          city: v("city"),
+          location: v("location"),
+          startDate: v("startDate"),
+          endDate: v("endDate"),
+          ticketPrice: price,
+          seatsAvailable: seats,
+          image: imageData,
+        };
+
+        if (editing) {
+          const i = all.findIndex((x) => x.id === editId);
+          const sold = ticketsFor(editing.title).length;
+          // لو تغيّر الاسم ننقل المقاعد والتعليقات للاسم الجديد
+          if (editing.title !== title) {
+            localStorage.removeItem(seatsKey(editing.title));
+            const comments = getComments(editing.title);
+            localStorage.removeItem(commentsKey(editing.title));
+            if (comments.length) writeJSON(commentsKey(title), comments);
           }
-
-          if (ticketPrice < 0) {
-            alert("سعر التذكرة لا يمكن أن يكون سالبًا.");
-            return;
-          }
-
-          if (seatsAvailable < 1 || !Number.isInteger(Number(seatsAvailable))) {
-            alert("عدد المقاعد يجب أن يكون رقمًا صحيحًا أكبر من صفر.");
-            return;
-          }
-
-          const reader = new FileReader();
-          reader.onload = function () {
-            const newEvent = {
-              index: generateUniqueId(),
-              title: eventTitle,
-              description: eventDescription,
-              startDate: eventStartDate,
-              endDate: eventEndDate,
-              location: eventLocation,
-              type: eventType,
-              ticketPrice: parseFloat(ticketPrice),
-              seatsAvailable: parseInt(seatsAvailable, 10),
-              image: reader.result,
-            };
-
-            const events = JSON.parse(localStorage.getItem("events")) || [];
-
-            events.push(newEvent);
-
-            localStorage.setItem("events", JSON.stringify(events));
-
-            alert("تم إنشاء الفعالية بنجاح!");
-
-            window.location.href = `eventlist.html?index=${newEvent.index}`;
-          };
-          reader.readAsDataURL(eventImage);
-        });
+          all[i] = { ...all[i], ...data };
+          if (!writeJSON("events", all)) return;
+          setSeats(title, Math.max(0, seats - sold));
+        } else {
+          all.push({ id: newId(), organizer: user.email, ...data });
+          if (!writeJSON("events", all)) return;
+          setSeats(title, seats);
+        }
+        location.href = "eventlist.html";
+      });
     </script>
   </body>
 </html>

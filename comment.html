@@ -2,127 +2,65 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <title>تعليقات الفعاليات</title>
-    <style>
-      body {
-        font-family: Tahoma, sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        padding: 20px;
-      }
-
-      h1 {
-        text-align: center;
-        color: #333;
-      }
-
-      .event-card {
-        background-color: white;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        padding: 20px;
-        margin-bottom: 20px;
-      }
-
-      .event-card h2 {
-        margin: 0 0 10px;
-        color: #1976d2;
-      }
-
-      ul {
-        list-style-type: none;
-        padding: 0;
-      }
-
-      li {
-        background: #f0f0f0;
-        padding: 8px;
-        margin: 5px 0;
-        border-radius: 4px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .delete-btn {
-        background: red;
-        color: white;
-        border: none;
-        padding: 4px 8px;
-        border-radius: 4px;
-        cursor: pointer;
-      }
-
-      .no-comments {
-        font-style: italic;
-        color: #888;
-      }
-
-      .back {
-        display: block;
-        width: fit-content;
-        margin: 20px auto;
-        padding: 10px 20px;
-        background-color: #1976d2;
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
-        text-align: center;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>التعليقات - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <h1>تعليقات الزوار على فعالياتك</h1>
-    <div id="eventsContainer"></div>
+    <header class="site-nav">
+      <nav class="container" data-site-nav aria-label="التنقل الرئيسي"></nav>
+    </header>
+    <main class="container">
+      <div class="page-head">
+        <h1>التعليقات</h1>
+        <p>اللي كتبه الزوار على فعالياتك. تقدر تحذف أي تعليق مسيء.</p>
+      </div>
+      <div id="list" style="display:grid;gap:1.5rem"></div>
+    </main>
 
-    <a href="dashboardorganizer.html" class="back">🔙 العودة للوحة التحكم</a>
-
+    <script src="assets/common.js"></script>
     <script>
-      const events = JSON.parse(localStorage.getItem("events")) || [];
-      const container = document.getElementById("eventsContainer");
+      const user = requireLogin("organizer");
 
-      if (events.length === 0) {
-        container.innerHTML =
-          "<p style='text-align:center;'>لا توجد فعاليات لعرضها.</p>";
-      } else {
-        events.forEach((event, index) => {
-          const eventBox = document.createElement("div");
-          eventBox.className = "event-card";
+      function render() {
+        const events = myEvents();
+        const box = document.getElementById("list");
+        if (!events.length) {
+          box.innerHTML = `<div class="empty"><h3>ما عندك فعاليات</h3><a class="btn" href="createevent.html">أنشئ فعالية</a></div>`;
+          return;
+        }
+        box.innerHTML = events
+          .map((e) => {
+            const comments = getComments(e.title);
+            const avg = averageRating(e.title);
+            return `<section class="panel">
+              <h3>${escapeHtml(e.title)}</h3>
+              <p class="muted">${avg ? `متوسط التقييم ${formatRating(avg)} من ٥` : "ما فيه تقييمات"} · ${comments.length ? countLabel(comments.length, "comment") : "ما فيه تعليقات"}</p>
+              ${
+                comments.length
+                  ? `<ul class="comments">${comments
+                      .map(
+                        (c, i) => `<li style="background:var(--wool)">
+                          <strong>${escapeHtml(c.author || "زائر")}</strong><span class="muted">${formatDate(c.date)}</span>
+                          <p>${escapeHtml(c.text ?? c)}</p>
+                          <button class="btn btn--danger" style="min-height:34px;margin-top:.5rem" data-title="${escapeHtml(e.title)}" data-i="${i}">حذف</button>
+                        </li>`
+                      )
+                      .join("")}</ul>`
+                  : ""
+              }
+            </section>`;
+          })
+          .join("");
+      }
 
-          const title = document.createElement("h2");
-          title.textContent = event.title || `فعالية رقم ${index}`;
-          eventBox.appendChild(title);
-
-          const commentsKey = `comments_event_${index}`;
-          let comments = JSON.parse(localStorage.getItem(commentsKey)) || [];
-
-          const commentsList = document.createElement("ul");
-
-          if (comments.length === 0) {
-            const noComments = document.createElement("p");
-            noComments.className = "no-comments";
-            noComments.textContent = "لا توجد تعليقات لهذه الفعالية.";
-            eventBox.appendChild(noComments);
-          } else {
-            comments.forEach((comment, commentIndex) => {
-              const li = document.createElement("li");
-              li.innerHTML = `
-              <span>${comment}</span>
-              <button class="delete-btn">🗑 حذف</button>
-            `;
-
-              li.querySelector(".delete-btn").addEventListener("click", () => {
-                comments.splice(commentIndex, 1);
-                localStorage.setItem(commentsKey, JSON.stringify(comments));
-                window.location.reload(); // أو نعيد عرض الكروت بدون ريفرش
-              });
-
-              commentsList.appendChild(li);
-            });
-
-            eventBox.appendChild(commentsList);
-          }
-
-          container.appendChild(eventBox);
+      if (user) {
+        render();
+        document.getElementById("list").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-i]");
+          if (!b || !confirm("تحذف هذا التعليق؟")) return;
+          removeComment(b.dataset.title, Number(b.dataset.i));
+          render();
         });
       }
     </script>

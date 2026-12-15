@@ -3,170 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>تسجيل جديد - My Destination</title>
-    <style>
-      body {
-        font-family: "Tahoma", sans-serif;
-        background: linear-gradient(to left, #76f0da, #acb6e5);
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-      }
-
-      .register-container {
-        background-color: white;
-        padding: 2.5rem;
-        border-radius: 15px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-        width: 380px;
-        text-align: center;
-      }
-
-      h2 {
-        margin-bottom: 1.5rem;
-        color: #333;
-        font-size: 22px;
-      }
-
-      input[type="text"],
-      input[type="email"],
-      input[type="password"],
-      input[type="tel"] {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        font-size: 15px;
-        box-sizing: border-box;
-      }
-
-      button {
-        width: 100%;
-        padding: 12px;
-        margin-top: 10px;
-        background-color: #2196f3;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-        box-sizing: border-box;
-      }
-
-      button:hover {
-        background-color: #1976d2;
-      }
-
-      .links {
-        margin-top: 1rem;
-        font-size: 14px;
-      }
-
-      .links a {
-        color: #007bff;
-        text-decoration: none;
-      }
-
-      .links a:hover {
-        text-decoration: underline;
-      }
-    </style>
+    <title>حساب جديد - وجهتي</title>
+    <link rel="stylesheet" href="assets/theme.css" />
   </head>
   <body>
-    <div class="register-container">
-      <h2>تسجيل جديد</h2>
-      <form id="registerForm">
-        <input
-          type="text"
-          name="fullName"
-          placeholder="الاسم المستخدم 📝"
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="البريد الإلكتروني 📧"
-          required
-        />
-        <input type="tel" name="phone" placeholder="رقم الجوال 📱" required />
-        <input
-          type="text"
-          name="nationality"
-          placeholder="الجنسية 🌍"
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="كلمة المرور 🔑"
-          required
-        />
-        <input
-          type="password"
-          name="confirmPassword"
-          placeholder="تأكيد كلمة المرور 🔒"
-          required
-        />
-
-        <button type="submit">إنشاء حساب ✅</button>
-      </form>
-      <div class="links">
-        <p>لديك حساب؟ <a href="login.html">تسجيل الدخول 🔑</a></p>
-      </div>
+    <div class="auth">
+      <aside class="auth__art">
+        <span class="brand">وجهتي</span>
+        <p>سجّل مرة، واحجز في ثواني.</p>
+        <div class="sadu" role="presentation"></div>
+      </aside>
+      <main class="auth__form">
+        <div class="auth__box">
+          <nav class="role-switch" aria-label="نوع الحساب">
+            <a href="regster.html" aria-current="page">زائر</a>
+            <a href="regsterOrganizer.html">منظّم فعاليات</a>
+          </nav>
+          <h1>حساب جديد</h1>
+          <p>كل الخانات مطلوبة.</p>
+          <form id="regForm" novalidate>
+            <div class="field">
+              <label for="fullName">الاسم الكامل</label>
+              <input id="fullName" name="fullName" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">البريد الإلكتروني</label>
+              <input type="email" id="email" name="email" autocomplete="email" required dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="phone">رقم الجوال</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="05xxxxxxxx" required dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="nationality">الجنسية</label>
+              <input id="nationality" name="nationality" required />
+            </div>
+            <div class="field">
+              <label for="password">كلمة المرور</label>
+              <input type="password" id="password" autocomplete="new-password" required />
+            </div>
+            <div class="field">
+              <label for="confirm">تأكيد كلمة المرور</label>
+              <input type="password" id="confirm" autocomplete="new-password" required />
+            </div>
+            <p class="form-error" id="error" role="alert"></p>
+            <button class="btn btn--block" type="submit">أنشئ الحساب</button>
+          </form>
+          <div class="auth__links">
+            <span>عندك حساب؟ <a href="login.html">سجّل دخول</a></span>
+          </div>
+        </div>
+      </main>
     </div>
-
     <script src="crypto.js"></script>
+    <script src="assets/common.js"></script>
+    <script src="assets/auth.js"></script>
     <script>
-      document
-        .getElementById("registerForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-
-          const fullName = e.target.fullName.value;
-          const email = e.target.email.value;
-          const phone = e.target.phone.value;
-          const nationality = e.target.nationality.value;
-          const password = e.target.password.value;
-          const confirmPassword = e.target.confirmPassword.value;
-
-          // التحقق من تطابق كلمة المرور
-          if (password !== confirmPassword) {
-            alert("كلمة المرور غير متطابقة!");
+      document.getElementById("regForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const error = document.getElementById("error");
+        const data = {};
+        for (const name of ["fullName","email","phone","nationality"]) {
+          const el = document.getElementById(name);
+          data[name] = el.value.trim();
+          if (!data[name]) {
+            error.textContent = `عبّ خانة "${el.labels[0].textContent}".`;
+            el.focus();
             return;
           }
-
-          const newUser = {
-            fullName,
-            email,
-            phone,
-            nationality,
-            // password will be encrypted below
-            type: "user",
-          };
-
-          const existingUsers = JSON.parse(localStorage.getItem("users")) || [];
-
-          const isDuplicate = existingUsers.some(
-            (user) => user.email === email
-          );
-          if (isDuplicate) {
-            alert("البريد الإلكتروني مسجل مسبقًا!");
-            return;
-          }
-
-          // إضافة المستخدم الجديد إلى localStorage مع تشفير كلمة المرور
-          AESGCM.encryptString(password).then((encPassword) => {
-            newUser.password = encPassword;
-            existingUsers.push(newUser);
-            localStorage.setItem("users", JSON.stringify(existingUsers));
-            alert("تم التسجيل بنجاح!");
-            window.location.href = "login.html";
-          });
-        });
+        }
+        if (!/^\S+@\S+\.\S+$/.test(data.email)) {
+          error.textContent = "البريد الإلكتروني مو صحيح.";
+          return;
+        }
+        if (!/^05\d{8}$/.test(data.phone)) {
+          error.textContent = "رقم الجوال لازم يبدأ بـ05 ويكون ١٠ أرقام.";
+          return;
+        }
+        const pw = document.getElementById("password").value;
+        const pwError = checkNewPassword(pw, document.getElementById("confirm").value);
+        if (pwError) {
+          error.textContent = pwError;
+          return;
+        }
+        data.password = pw;
+        const problem = await signUp("user", data);
+        if (problem) {
+          error.textContent = problem;
+          return;
+        }
+        await signIn("user", data.email, pw);
+        location.href = "home.html";
+      });
     </script>
   </body>
 </html>
